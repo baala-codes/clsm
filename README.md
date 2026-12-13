@@ -65,7 +65,10 @@ npm run dev      # local development
 npm run build    # type-check + production build
 npm run preview  # preview the production build
 npm run lint     # oxlint
+npm run smoke    # live Supabase check (sign-in, CRUD, favorites, RLS)
 ```
+
+`npm run smoke` needs `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and a real account (`SMOKE_EMAIL`, `SMOKE_PASSWORD`) in `.env.local`. It creates one temporary quote, verifies Unicode round-trip, update, favorite toggling, delete, and that anonymous and cross-user access are blocked, then removes the quote.
 
 ## Environment variables
 
