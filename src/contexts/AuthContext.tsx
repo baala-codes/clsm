@@ -13,10 +13,19 @@ type AuthContextValue = {
 const AuthContext = createContext<AuthContextValue | null>(null)
 
 function authError(error: unknown): string {
-  if (error && typeof error === 'object' && 'message' in error) {
-    return String((error as { message: unknown }).message)
+  const details = error && typeof error === 'object' ? (error as { message?: unknown; code?: unknown }) : {}
+  const message = details.message ? String(details.message) : ''
+  const normalized = message.toLowerCase()
+
+  if (
+    details.code === 'over_email_send_rate_limit' ||
+    normalized.includes('rate limit') ||
+    normalized.includes('too many requests')
+  ) {
+    return 'Too many sign-up emails. Supabase only sends a couple per hour on its built-in mailer, so try again later — or turn off “Confirm email” in your Supabase auth settings.'
   }
-  return 'Could not complete that request.'
+
+  return message || 'Could not complete that request.'
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
