@@ -1,0 +1,19 @@
+{
+  "name": "COLOSSEUM — A library of words",
+  "short_name": "COLOSSEUM",
+  "description": "A private library for the words you want to keep.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f4ef",
+  "theme_color": "#f6f4ef",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

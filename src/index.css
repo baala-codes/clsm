@@ -1,0 +1,251 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Theme tokens ---------- */
+:root {
+  color-scheme: light;
+  --canvas: #f6f4ef;
+  --canvas-deep: #efebe2;
+  --surface: #fdfbf7;
+  --surface-2: #f1ede4;
+  --ink: #1c1b18;
+  --ink-soft: #45433c;
+  --muted: #858073;
+  --line: #e5dfd2;
+  --line-strong: #d7d0c0;
+  --accent: #9a7a45;
+  --accent-ink: #7d6235;
+  --accent-soft: #efe6d6;
+  --fav: #bd8b2f;
+  --danger: #b0453c;
+  --danger-soft: #f7e9e6;
+  --ring: #b9a27b;
+  --shadow: 0 1px 2px rgb(28 27 24 / 0.04), 0 10px 30px -16px rgb(28 27 24 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(28 27 24 / 0.05), 0 18px 40px -20px rgb(28 27 24 / 0.28);
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #121211;
+  --canvas-deep: #0d0d0c;
+  --surface: #191917;
+  --surface-2: #232320;
+  --ink: #ede9df;
+  --ink-soft: #c6c1b5;
+  --muted: #8e897c;
+  --line: #2a2925;
+  --line-strong: #3a3831;
+  --accent: #c5a97a;
+  --accent-ink: #d6bd92;
+  --accent-soft: #2a251c;
+  --fav: #d7a94f;
+  --danger: #e08074;
+  --danger-soft: #2c1e1b;
+  --ring: #7a6a4d;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 32px -18px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.3), 0 22px 50px -24px rgb(0 0 0 / 0.85);
+}
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia,
+    'Noto Serif', 'Noto Serif Tamil', 'Noto Serif Devanagari', serif;
+
+  --color-canvas: var(--canvas);
+  --color-canvas-deep: var(--canvas-deep);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-fav: var(--fav);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ring: var(--ring);
+
+  --shadow-soft: var(--shadow);
+  --shadow-lift: var(--shadow-lift);
+
+  --animate-fade-in: fade-in 180ms ease-out both;
+  --animate-rise: rise 260ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  --animate-toast: toast-in 220ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    min-height: 100dvh;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role='button'] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  textarea,
+  input {
+    font: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ---------- Small shared primitives ---------- */
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[15px] text-ink
+      placeholder:text-muted/80 transition-colors duration-150;
+  }
+
+  .field:hover {
+    @apply border-line-strong;
+  }
+
+  .field:focus {
+    @apply border-ring outline-none ring-2 ring-ring/20;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full text-sm font-medium
+      transition-all duration-150 select-none disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium
+      text-canvas transition-all duration-150 select-none hover:bg-ink/90 active:scale-[0.985]
+      disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-line bg-transparent
+      px-3.5 py-2 text-sm font-medium text-ink-soft transition-all duration-150 select-none
+      hover:bg-surface-2 hover:text-ink active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .icon-btn {
+    @apply inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted
+      transition-colors duration-150 hover:bg-surface-2 hover:text-ink active:scale-95;
+  }
+
+  .menu-item {
+    @apply flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px]
+      text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink;
+  }
+
+  .kbd {
+    @apply rounded border border-line bg-surface-2 px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted;
+  }
+}
+
+/* Quote text keeps every language intact and looks good doing it. */
+.quote-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 0.6vw + 1.02rem, 1.4rem);
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: pre-wrap;
+}
+
+.quote-text em {
+  font-style: italic;
+}
+
+.editor-textarea {
+  field-sizing: content;
+  min-height: 11rem;
+  max-height: 55dvh;
+  resize: none;
+}
+
+/* Hide scrollbar for the favorites rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
