@@ -4,6 +4,9 @@ A quiet, private library for the words you want to keep — quotes, film dialogu
 
 Built to do four things well: **capture → save → search → revisit.** No feeds, no profiles, no folders to maintain.
 
+## live at 
+          clsm.vercel.app 
+
 ## Stack
 
 - React 19 + TypeScript + Vite
